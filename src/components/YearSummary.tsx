@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 
 // Sample data - replace with actual user data
 const sampleData = {
-  organizationName: "Company_name",
+  organizationName: "Your_company_name",
   logoUrl: null,
   platformUsage: {
     minutesOnPlatform: 12450,
@@ -21,7 +21,7 @@ const sampleData = {
     controlsMapped: 312,
     evidenceItems: 847,
     complianceGapsClosed: 23,
-    frameworksUsed: ["ISO 27001", "NDPA", "CBN", "SOC 2"],
+    frameworksUsed: ["ISO 27001", "NDPA", "CBN"],
   },
   audit: {
     numberOfAudits: 6,
@@ -102,17 +102,41 @@ const IntroSlide = ({ data, isActive }) => (
           )}
         </div>
       </div>
-      <h2 className="greeting">Hey {data.organizationName}!</h2>
-      <p className="subtitle">Let's hit rewind on your</p>
+      <p className="intro-heading">Your Cybervergent</p>
       <div className="year-display">
         <span className="year-20">20</span>
         <span className="year-25">25</span>
       </div>
-      <p className="tagline">A Year of Stronger Posture, Smarter Decisions</p>
+      <p className="wrapped-text">Wrapped</p>
+      <p className="tagline">
+        A Year of Stronger Posture, Smarter Decisions,
+        <br />
+        and Continuous Confidence
+      </p>
     </div>
     <div className="scroll-indicator">
       <span>Scroll to explore</span>
       <div className="scroll-arrow"></div>
+    </div>
+  </div>
+);
+
+const IntroMessageSlide = ({ data, isActive }) => (
+  <div className={`slide slide-intro-message ${isActive ? "active" : ""}`}>
+    <div className="floating-shapes">
+      <div className="shape shape-circle-1"></div>
+      <div className="shape shape-circle-2"></div>
+    </div>
+    <div className="content">
+      <h2 className="greeting">Hello {data.organizationName},</h2>
+      <p className="intro-text">
+        As 2025 comes to a close, here's a snapshot of how you used Cybervergent to strengthen your risk, compliance,
+        governance, and data security posture.
+      </p>
+      <div className="highlight-box">
+        <p>This year wasn't just about meeting requirements.</p>
+        <p className="emphasis">It was about operationalizing trust across your enterprise.</p>
+      </div>
     </div>
   </div>
 );
@@ -125,40 +149,49 @@ const PlatformSlide = ({ data, isActive }) => (
       <div className="shape shape-dot-2"></div>
     </div>
     <div className="content">
-      <p className="slide-label">Platform Engagement</p>
-      <h2 className="headline">You put in the work</h2>
-      <div className="big-stat">
-        <AnimatedNumber value={data.platformUsage.minutesOnPlatform} isVisible={isActive} />
-        <span className="stat-label">minutes on Cybervergent</span>
-      </div>
-      <div className="stat-grid">
-        <div className="stat-item" style={{ animationDelay: "0.1s" }}>
+      <p className="slide-label">Your Platform Usage in 2025</p>
+      <div className="stats-list">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-value">
+            <AnimatedNumber value={data.platformUsage.minutesOnPlatform} isVisible={isActive} />
+          </span>
+          <span className="stat-text">minutes on the platform</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">You created</span>
           <span className="stat-value">
             <AnimatedNumber value={data.platformUsage.standardsCreated} isVisible={isActive} />
           </span>
-          <span className="stat-desc">Standards Created</span>
+          <span className="stat-text">standards/frameworks</span>
         </div>
-        <div className="stat-item" style={{ animationDelay: "0.2s" }}>
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">You created</span>
           <span className="stat-value">
             <AnimatedNumber value={data.platformUsage.governanceWorkflows} isVisible={isActive} />
           </span>
-          <span className="stat-desc">Workflows</span>
+          <span className="stat-text">governance workflows</span>
         </div>
-        <div className="stat-item" style={{ animationDelay: "0.3s" }}>
+        <div className="stat-line" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Connected</span>
           <span className="stat-value">
             <AnimatedNumber value={data.platformUsage.assetsConnected} isVisible={isActive} />
           </span>
-          <span className="stat-desc">Assets Connected</span>
+          <span className="stat-text">assets</span>
         </div>
-        <div className="stat-item" style={{ animationDelay: "0.4s" }}>
+        <div className="stat-line" style={{ animationDelay: "0.5s" }}>
+          <span className="stat-text">Conducted</span>
           <span className="stat-value">
             <AnimatedNumber value={data.platformUsage.riskAssessments} isVisible={isActive} />
           </span>
-          <span className="stat-desc">Risk Assessments</span>
+          <span className="stat-text">risk assessments</span>
         </div>
       </div>
       <div className="insight-card">
-        <p>Your teams used Cybervergent as a day-to-day posture management system, not a one-off audit tool.</p>
+        <p className="insight-label">What this means:</p>
+        <p>
+          Your teams consistently engaged with Cybervergent as a day-to-day posture management system, not a one-off
+          audit tool.
+        </p>
       </div>
     </div>
   </div>
@@ -175,36 +208,42 @@ const RiskSlide = ({ data, isActive }) => (
     </div>
     <div className="content">
       <p className="slide-label">Risk Posture Management</p>
-      <h2 className="headline">Risk? Handled.</h2>
-      <div className="hero-stat">
-        <div className="reduction-circle">
-          <AnimatedNumber value={data.riskPosture.riskReductionPercent} suffix="%" isVisible={isActive} />
-        </div>
-        <span className="hero-label">High-severity risk reduction</span>
-      </div>
-      <div className="stat-row">
-        <div className="stat-block" style={{ animationDelay: "0.2s" }}>
-          <span className="stat-num">
+      <h2 className="slide-title">Your Impact</h2>
+      <p className="section-intro">In 2025, you:</p>
+      <div className="stats-list dark">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-text">Assessed</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.riskPosture.totalRisksAssessed} isVisible={isActive} />
           </span>
-          <span className="stat-text">Risks Assessed</span>
+          <span className="stat-text">
+            risks across enterprise, operational, cyber, compliance, and third-party domains
+          </span>
         </div>
-        <div className="stat-block highlight" style={{ animationDelay: "0.3s" }}>
-          <span className="stat-num">
+        <div className="stat-line" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">Closed or mitigated</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.riskPosture.risksClosed} isVisible={isActive} />
           </span>
-          <span className="stat-text">Risks Closed</span>
+          <span className="stat-text">risks</span>
         </div>
-        <div className="stat-block" style={{ animationDelay: "0.4s" }}>
-          <span className="stat-num">
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">Tracked</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.riskPosture.activeKRIs} isVisible={isActive} />
           </span>
-          <span className="stat-text">Active KRIs</span>
+          <span className="stat-text">Key Risk Indicators in real time</span>
+        </div>
+        <div className="stat-line highlight" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Reduced high-severity risk exposure by</span>
+          <span className="stat-value">
+            <AnimatedNumber value={data.riskPosture.riskReductionPercent} suffix="%" isVisible={isActive} />
+          </span>
         </div>
       </div>
-      <div className="outcome-badge">
-        <span className="badge-icon">⚡</span>
-        <span>Faster identification, smarter prioritization</span>
+      <div className="outcome-card">
+        <p className="outcome-label">Outcome:</p>
+        <p>Faster identification, smarter prioritization, and earlier mitigation of critical risks.</p>
       </div>
     </div>
   </div>
@@ -219,38 +258,44 @@ const ComplianceSlide = ({ data, isActive }) => (
     </div>
     <div className="content">
       <p className="slide-label">Compliance & Controls</p>
-      <h2 className="headline">Always Audit-Ready</h2>
-      <div className="frameworks-display">
-        {data.compliance.frameworksUsed.map((fw, i) => (
-          <span key={i} className="framework-badge" style={{ animationDelay: `${i * 0.1}s` }}>
-            {fw}
-          </span>
-        ))}
-      </div>
-      <div className="compliance-stats">
-        <div className="comp-stat" style={{ animationDelay: "0.2s" }}>
-          <span className="comp-num">
+      <h2 className="slide-title">Always Audit-Ready</h2>
+      <p className="section-intro">This year, your organization:</p>
+      <div className="stats-list">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-text">Mapped</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.compliance.controlsMapped} isVisible={isActive} />
           </span>
-          <span className="comp-label">Controls Mapped</span>
+          <span className="stat-text">controls across standards and frameworks</span>
         </div>
-        <div className="comp-stat featured" style={{ animationDelay: "0.3s" }}>
-          <span className="comp-num">
+        <div className="stat-line" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">Automated evidence collection for</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.compliance.evidenceItems} isVisible={isActive} />
           </span>
-          <span className="comp-label">Evidence Items Automated</span>
+          <span className="stat-text">artefacts</span>
         </div>
-        <div className="comp-stat" style={{ animationDelay: "0.4s" }}>
-          <span className="comp-num">
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">Identified and remediated</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.compliance.complianceGapsClosed} isVisible={isActive} />
           </span>
-          <span className="comp-label">Gaps Closed</span>
+          <span className="stat-text">compliance gaps</span>
+        </div>
+        <div className="stat-line frameworks" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Maintained continuous alignment with</span>
+          <div className="framework-badges">
+            {data.compliance.frameworksUsed.map((fw, i) => (
+              <span key={i} className="framework-badge">
+                {fw}
+              </span>
+            ))}
+          </div>
         </div>
       </div>
-      <div className="insight-card green">
-        <p>
-          Compliance moved from periodic effort to <strong>continuous assurance</strong>.
-        </p>
+      <div className="outcome-card green">
+        <p className="outcome-label">Outcome:</p>
+        <p>Compliance moved from periodic effort to continuous assurance.</p>
       </div>
     </div>
   </div>
@@ -266,33 +311,36 @@ const AuditSlide = ({ data, isActive }) => (
     </div>
     <div className="content">
       <p className="slide-label">Audit Management</p>
-      <h2 className="headline">
-        Less Stress,
-        <br />
-        More Confidence
-      </h2>
-      <div className="time-saved">
-        <div className="time-circle">
-          <AnimatedNumber value={data.audit.auditTimeReductionPercent} suffix="%" isVisible={isActive} />
-        </div>
-        <span className="time-label">Less prep time</span>
-      </div>
-      <div className="audit-stats">
-        <div className="audit-stat" style={{ animationDelay: "0.2s" }}>
-          <span className="num">
+      <h2 className="slide-title">Less Stress, More Confidence</h2>
+      <p className="section-intro">In 2025, you:</p>
+      <div className="stats-list dark">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-text">Planned and executed</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.audit.numberOfAudits} isVisible={isActive} />
           </span>
-          <span className="label">Audits Executed</span>
+          <span className="stat-text">internal and/or external audits</span>
         </div>
-        <div className="audit-stat" style={{ animationDelay: "0.3s" }}>
-          <span className="num">
+        <div className="stat-line highlight" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">Reduced audit preparation time by</span>
+          <span className="stat-value">
+            <AnimatedNumber value={data.audit.auditTimeReductionPercent} suffix="%" isVisible={isActive} />
+          </span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">Closed</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.audit.auditFindingsClosed} isVisible={isActive} />
           </span>
-          <span className="label">Findings Closed</span>
+          <span className="stat-text">audit findings with tracked remediation</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Shared audit results seamlessly across teams and leadership</span>
         </div>
       </div>
-      <div className="outcome-badge purple">
-        <span>Audits became predictable and easier to pass</span>
+      <div className="outcome-card purple">
+        <p className="outcome-label">Outcome:</p>
+        <p>Audits became predictable, transparent, and easier to pass.</p>
       </div>
     </div>
   </div>
@@ -308,27 +356,29 @@ const ArtefactsSlide = ({ data, isActive }) => (
     </div>
     <div className="content">
       <p className="slide-label">Artefact Management</p>
-      <h2 className="headline">
-        One Source
-        <br />
-        of Truth
-      </h2>
-      <div className="artefact-display">
-        <div className="artefact-number">
-          <AnimatedNumber value={data.artefacts.totalArtefacts} isVisible={isActive} />
+      <h2 className="slide-title">One Source of Truth</h2>
+      <p className="section-intro">This year, Cybervergent helped you:</p>
+      <div className="stats-list">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-text">Centralize</span>
+          <span className="stat-value">
+            <AnimatedNumber value={data.artefacts.totalArtefacts} isVisible={isActive} />
+          </span>
+          <span className="stat-text">policies, procedures, and evidences</span>
         </div>
-        <span className="artefact-label">Policies, procedures & evidences centralized</span>
+        <div className="stat-line" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">Maintain version-controlled artefacts with full audit trails</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">Enforce approvals before artefacts were used in assessments</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Eliminate duplicate, outdated, or missing documentation</span>
+        </div>
       </div>
-      <div className="feature-list">
-        <div className="feature" style={{ animationDelay: "0.2s" }}>
-          ✓ Version-controlled with full audit trails
-        </div>
-        <div className="feature" style={{ animationDelay: "0.3s" }}>
-          ✓ Enforced approval workflows
-        </div>
-        <div className="feature" style={{ animationDelay: "0.4s" }}>
-          ✓ Zero duplicate documentation
-        </div>
+      <div className="outcome-card orange">
+        <p className="outcome-label">Outcome:</p>
+        <p>A well-organized, transparent artefact repository serving as your single source of truth.</p>
       </div>
     </div>
   </div>
@@ -344,28 +394,33 @@ const DSPMSlide = ({ data, isActive }) => (
       <div className="shape shape-data-2"></div>
     </div>
     <div className="content">
-      <p className="slide-label">Data Security Posture</p>
-      <h2 className="headline">
-        No More
-        <br />
-        Blind Spots
-      </h2>
-      <div className="dspm-stats">
-        <div className="dspm-stat" style={{ animationDelay: "0.2s" }}>
-          <span className="dspm-num">
+      <p className="slide-label">Data Security Posture Management (DSPM)</p>
+      <p className="section-intro">In 2025, you gained:</p>
+      <div className="stats-list dark">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-text">Visibility into</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.dspm.dataResourcesMonitored} isVisible={isActive} />
           </span>
-          <span className="dspm-label">Data repositories monitored</span>
+          <span className="stat-text">data repositories</span>
         </div>
-        <div className="dspm-stat highlight" style={{ animationDelay: "0.3s" }}>
-          <span className="dspm-num">
+        <div className="stat-line" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">Continuous discovery and classification of sensitive data</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">Identification of</span>
+          <span className="stat-value">
             <AnimatedNumber value={data.dspm.dataRisksIdentified} isVisible={isActive} />
           </span>
-          <span className="dspm-label">Data risks identified</span>
+          <span className="stat-text">data security and privacy risks</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Faster remediation of misconfigurations and exposure points</span>
         </div>
       </div>
-      <div className="insight-card cyan">
-        <p>Continuous discovery, classification & faster remediation of exposures.</p>
+      <div className="outcome-card cyan">
+        <p className="outcome-label">Outcome:</p>
+        <p>Fewer data blind spots and stronger privacy-by-design enforcement.</p>
       </div>
     </div>
   </div>
@@ -382,31 +437,29 @@ const GovernanceSlide = ({ data, isActive }) => (
     </div>
     <div className="content">
       <p className="slide-label">Governance & Workflow</p>
-      <h2 className="headline">
-        From Policy
-        <br />
-        to Execution
-      </h2>
-      <div className="workflow-stat">
-        <AnimatedNumber value={data.governance.governanceWorkflows} isVisible={isActive} />
-        <span className="workflow-label">Automated workflows</span>
-      </div>
-      <div className="governance-features">
-        <div className="gov-feature" style={{ animationDelay: "0.2s" }}>
-          <span className="gov-icon">👥</span>
-          <span>Cross-team collaboration</span>
+      <h2 className="slide-title">From Policy to Execution</h2>
+      <p className="section-intro">This year, you:</p>
+      <div className="stats-list">
+        <div className="stat-line" style={{ animationDelay: "0.1s" }}>
+          <span className="stat-text">Automated</span>
+          <span className="stat-value">
+            <AnimatedNumber value={data.governance.governanceWorkflows} isVisible={isActive} />
+          </span>
+          <span className="stat-text">approval and review workflows</span>
         </div>
-        <div className="gov-feature" style={{ animationDelay: "0.3s" }}>
-          <span className="gov-icon">📊</span>
-          <span>Real-time posture visibility</span>
+        <div className="stat-line" style={{ animationDelay: "0.2s" }}>
+          <span className="stat-text">Tracked ownership for risks, controls, audits, and remediation</span>
         </div>
-        <div className="gov-feature" style={{ animationDelay: "0.4s" }}>
-          <span className="gov-icon">🎯</span>
-          <span>Tracked ownership</span>
+        <div className="stat-line" style={{ animationDelay: "0.3s" }}>
+          <span className="stat-text">Improved collaboration across Risk, IT, Compliance, and Operations</span>
+        </div>
+        <div className="stat-line" style={{ animationDelay: "0.4s" }}>
+          <span className="stat-text">Provided leadership with real-time posture visibility</span>
         </div>
       </div>
-      <div className="outcome-badge teal">
-        <span>Governance that works in practice, not just on paper</span>
+      <div className="outcome-card teal">
+        <p className="outcome-label">Outcome:</p>
+        <p>Governance that works in practice, not just on paper.</p>
       </div>
     </div>
   </div>
@@ -422,8 +475,9 @@ const OutlookSlide = ({ data, isActive }) => (
       <div className="shape shape-ray-3"></div>
     </div>
     <div className="content">
-      <p className="slide-label">Looking Ahead</p>
-      <h2 className="headline">Ready for 2026</h2>
+      <p className="slide-label">What This Means for You</p>
+      <h2 className="slide-title">Going Into 2026</h2>
+      <p className="section-intro">Because of how you used Cybervergent in 2025, you are entering 2026 with:</p>
       <div className="outlook-list">
         <div className="outlook-item" style={{ animationDelay: "0.1s" }}>
           <span className="outlook-icon">🛡️</span>
@@ -435,7 +489,7 @@ const OutlookSlide = ({ data, isActive }) => (
         </div>
         <div className="outlook-item" style={{ animationDelay: "0.3s" }}>
           <span className="outlook-icon">⚡</span>
-          <span>Faster time-to-value</span>
+          <span>Faster time-to-value from audits and assessments</span>
         </div>
         <div className="outlook-item" style={{ animationDelay: "0.4s" }}>
           <span className="outlook-icon">🏗️</span>
@@ -443,7 +497,7 @@ const OutlookSlide = ({ data, isActive }) => (
         </div>
         <div className="outlook-item" style={{ animationDelay: "0.5s" }}>
           <span className="outlook-icon">✨</span>
-          <span>Demonstrable trust posture</span>
+          <span>Demonstrable trust posture across risk, compliance, and data security</span>
         </div>
       </div>
     </div>
@@ -473,12 +527,16 @@ const ThankYouSlide = ({ data, isActive }) => (
           />
         </svg>
       </div>
-      <h2 className="headline">Thank You</h2>
-      <p className="thank-message">for building trust with Cybervergent</p>
+      <h2 className="thank-title">
+        Thank You for Building Trust
+        <br />
+        With Cybervergent
+      </h2>
       <div className="year-transition">
-        <span className="past">2025 was about adoption</span>
-        <span className="future">2026 will be about intelligence & scale</span>
+        <span className="past">2025 was about adoption and operationalization.</span>
+        <span className="future">2026 will be about intelligence, prediction, and scale.</span>
       </div>
+      <p className="closing-message">Thank you for making Cybervergent your platform of trust.</p>
       <button className="share-btn">Share Your Wrapped</button>
     </div>
   </div>
@@ -493,6 +551,21 @@ const ProgressIndicator = ({ current, total }) => (
   </div>
 );
 
+// Update slides array to include intro message
+const allSlides = [
+  { id: "intro", type: "intro" },
+  { id: "intro-message", type: "intro-message" },
+  { id: "platform", type: "platform" },
+  { id: "risk", type: "risk" },
+  { id: "compliance", type: "compliance" },
+  { id: "audit", type: "audit" },
+  { id: "artefacts", type: "artefacts" },
+  { id: "dspm", type: "dspm" },
+  { id: "governance", type: "governance" },
+  { id: "outlook", type: "outlook" },
+  { id: "thankyou", type: "thankyou" },
+];
+
 // Main component
 export default function CybervergentWrapped() {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -505,7 +578,7 @@ export default function CybervergentWrapped() {
       const scrollTop = containerRef.current.scrollTop;
       const slideHeight = window.innerHeight;
       const newSlide = Math.round(scrollTop / slideHeight);
-      if (newSlide !== currentSlide && newSlide >= 0 && newSlide < slides.length) {
+      if (newSlide !== currentSlide && newSlide >= 0 && newSlide < allSlides.length) {
         setCurrentSlide(newSlide);
       }
     };
@@ -527,6 +600,8 @@ export default function CybervergentWrapped() {
     switch (slide.type) {
       case "intro":
         return <IntroSlide data={data} isActive={isActive} />;
+      case "intro-message":
+        return <IntroMessageSlide data={data} isActive={isActive} />;
       case "platform":
         return <PlatformSlide data={data} isActive={isActive} />;
       case "risk":
@@ -587,7 +662,7 @@ export default function CybervergentWrapped() {
         .content {
           position: relative;
           z-index: 10;
-          max-width: 480px;
+          max-width: 520px;
           width: 100%;
           text-align: center;
         }
@@ -620,6 +695,7 @@ export default function CybervergentWrapped() {
         .slide.active .content > *:nth-child(4) { animation-delay: 0.4s; }
         .slide.active .content > *:nth-child(5) { animation-delay: 0.5s; }
         .slide.active .content > *:nth-child(6) { animation-delay: 0.6s; }
+        .slide.active .content > *:nth-child(7) { animation-delay: 0.7s; }
 
         .slide .content > * {
           opacity: 0;
@@ -790,26 +866,19 @@ export default function CybervergentWrapped() {
           object-fit: cover;
         }
 
-        .greeting {
-          font-size: 1.5rem;
-          color: white;
-          font-weight: 500;
+        .intro-heading {
+          font-size: 1.25rem;
+          color: rgba(255,255,255,0.9);
           margin-bottom: 0.5rem;
         }
 
-        .subtitle {
-          font-size: 1.25rem;
-          color: rgba(255,255,255,0.9);
-          margin-bottom: 1rem;
-        }
-
         .year-display {
-          margin: 1rem 0;
+          margin: 0.5rem 0;
         }
 
         .year-20, .year-25 {
           font-family: 'Space Grotesk', sans-serif;
-          font-size: 8rem;
+          font-size: 7rem;
           font-weight: 700;
           line-height: 1;
           display: block;
@@ -824,10 +893,18 @@ export default function CybervergentWrapped() {
           text-shadow: 0 4px 0 #FFB8A8;
         }
 
+        .wrapped-text {
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 2.5rem;
+          font-weight: 700;
+          color: white;
+          margin-bottom: 1rem;
+        }
+
         .tagline {
-          font-size: 1rem;
-          color: rgba(255,255,255,0.8);
-          margin-top: 1.5rem;
+          font-size: 0.95rem;
+          color: rgba(255,255,255,0.85);
+          line-height: 1.5;
         }
 
         .scroll-indicator {
@@ -850,6 +927,260 @@ export default function CybervergentWrapped() {
           border-right: 2px solid currentColor;
           border-bottom: 2px solid currentColor;
           transform: rotate(45deg);
+        }
+
+        /* ============================================
+           INTRO MESSAGE SLIDE
+           ============================================ */
+        .slide-intro-message {
+          background: linear-gradient(180deg, #0052CC 0%, #003D99 100%);
+        }
+
+        .slide-intro-message .shape-circle-1 {
+          width: 200px;
+          height: 200px;
+          background: rgba(255,255,255,0.1);
+          top: 10%;
+          right: -80px;
+        }
+
+        .slide-intro-message .shape-circle-2 {
+          width: 150px;
+          height: 150px;
+          background: rgba(255,107,74,0.3);
+          bottom: 15%;
+          left: -50px;
+        }
+
+        .slide-intro-message.active .shape-circle-1 {
+          animation: slideInRight 0.8s ease-out 0.2s forwards, float 6s ease-in-out 1s infinite;
+        }
+
+        .slide-intro-message.active .shape-circle-2 {
+          animation: slideInLeft 0.8s ease-out 0.4s forwards, float 5s ease-in-out 1.2s infinite;
+        }
+
+        .greeting {
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 2rem;
+          color: white;
+          margin-bottom: 1.5rem;
+        }
+
+        .intro-text {
+          font-size: 1.1rem;
+          color: rgba(255,255,255,0.9);
+          line-height: 1.6;
+          margin-bottom: 2rem;
+        }
+
+        .highlight-box {
+          background: rgba(255,255,255,0.1);
+          border-radius: 16px;
+          padding: 1.5rem;
+          border-left: 4px solid #FF6B4A;
+        }
+
+        .highlight-box p {
+          color: rgba(255,255,255,0.9);
+          font-size: 1rem;
+          line-height: 1.5;
+        }
+
+        .highlight-box .emphasis {
+          color: white;
+          font-weight: 600;
+          font-size: 1.1rem;
+          margin-top: 0.5rem;
+        }
+
+        /* ============================================
+           COMMON SLIDE ELEMENTS
+           ============================================ */
+        .slide-label {
+          font-size: 0.8rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.15em;
+          color: #0066FF;
+          margin-bottom: 0.75rem;
+        }
+
+        .slide-title {
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 2rem;
+          font-weight: 700;
+          color: #0a0f1a;
+          line-height: 1.2;
+          margin-bottom: 1rem;
+        }
+
+        .section-intro {
+          font-size: 1rem;
+          color: #4A5568;
+          margin-bottom: 1.25rem;
+        }
+
+        .stats-list {
+          text-align: left;
+          margin-bottom: 1.5rem;
+        }
+
+        .stat-line {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: baseline;
+          gap: 0.35rem;
+          padding: 0.75rem 0;
+          border-bottom: 1px solid rgba(0,0,0,0.08);
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+
+        .slide.active .stat-line {
+          animation: slideInLeft 0.5s ease-out forwards;
+        }
+
+        .stat-line:last-child {
+          border-bottom: none;
+        }
+
+        .stat-line.highlight {
+          background: linear-gradient(90deg, rgba(0,102,255,0.1) 0%, transparent 100%);
+          padding: 0.75rem;
+          border-radius: 8px;
+          margin: 0.5rem 0;
+          border-bottom: none;
+        }
+
+        .stat-line.frameworks {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 0.75rem;
+        }
+
+        .stat-value {
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #0066FF;
+        }
+
+        .stat-text {
+          font-size: 0.95rem;
+          color: #4A5568;
+        }
+
+        .stats-list.dark .stat-text {
+          color: rgba(255,255,255,0.8);
+        }
+
+        .stats-list.dark .stat-value {
+          color: #60A5FA;
+        }
+
+        .stats-list.dark .stat-line {
+          border-bottom-color: rgba(255,255,255,0.1);
+        }
+
+        .stats-list.dark .stat-line.highlight {
+          background: linear-gradient(90deg, rgba(96,165,250,0.2) 0%, transparent 100%);
+        }
+
+        .framework-badges {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+        }
+
+        .framework-badge {
+          background: white;
+          color: #10B981;
+          padding: 0.4rem 0.8rem;
+          border-radius: 100px;
+          font-size: 0.75rem;
+          font-weight: 600;
+          border: 2px solid #10B981;
+        }
+
+        .outcome-card {
+          background: white;
+          padding: 1.25rem;
+          border-radius: 16px;
+          border-left: 4px solid #0066FF;
+          text-align: left;
+        }
+
+        .outcome-card p {
+          font-size: 0.95rem;
+          color: #2D3748;
+          line-height: 1.5;
+        }
+
+        .outcome-label {
+          font-weight: 600;
+          color: #0066FF;
+          margin-bottom: 0.25rem;
+        }
+
+        .outcome-card.green {
+          border-left-color: #10B981;
+        }
+
+        .outcome-card.green .outcome-label {
+          color: #10B981;
+        }
+
+        .outcome-card.purple {
+          border-left-color: #8B5CF6;
+        }
+
+        .outcome-card.purple .outcome-label {
+          color: #8B5CF6;
+        }
+
+        .outcome-card.orange {
+          border-left-color: #F97316;
+        }
+
+        .outcome-card.orange .outcome-label {
+          color: #F97316;
+        }
+
+        .outcome-card.cyan {
+          border-left-color: #06B6D4;
+        }
+
+        .outcome-card.cyan .outcome-label {
+          color: #06B6D4;
+        }
+
+        .outcome-card.teal {
+          border-left-color: #14B8A6;
+        }
+
+        .outcome-card.teal .outcome-label {
+          color: #14B8A6;
+        }
+
+        .insight-card {
+          background: white;
+          padding: 1.25rem;
+          border-radius: 16px;
+          border-left: 4px solid #0066FF;
+          text-align: left;
+        }
+
+        .insight-card p {
+          font-size: 0.95rem;
+          color: #2D3748;
+          line-height: 1.5;
+        }
+
+        .insight-label {
+          font-weight: 600;
+          color: #0066FF;
+          margin-bottom: 0.25rem;
         }
 
         /* ============================================
@@ -898,96 +1229,6 @@ export default function CybervergentWrapped() {
           animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.5s forwards, float 4s ease-in-out 1.1s infinite;
         }
 
-        .slide-label {
-          font-size: 0.875rem;
-          font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.1em;
-          color: #0066FF;
-          margin-bottom: 0.5rem;
-        }
-
-        .headline {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 2.5rem;
-          font-weight: 700;
-          color: #0a0f1a;
-          line-height: 1.1;
-          margin-bottom: 2rem;
-        }
-
-        .big-stat {
-          margin-bottom: 2rem;
-        }
-
-        .big-stat .animated-number {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 4rem;
-          font-weight: 700;
-          color: #0052CC;
-          display: block;
-        }
-
-        .stat-label {
-          font-size: 1.125rem;
-          color: #4A5568;
-        }
-
-        .stat-grid {
-          display: grid;
-          grid-template-columns: repeat(2, 1fr);
-          gap: 1rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .stat-item {
-          background: white;
-          padding: 1rem;
-          border-radius: 16px;
-          box-shadow: 0 4px 20px rgba(0,102,255,0.1);
-          opacity: 0;
-          transform: translateY(20px);
-        }
-
-        .slide-platform.active .stat-item {
-          animation: slideUp 0.5s ease-out forwards;
-        }
-
-        .stat-value {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 1.75rem;
-          font-weight: 700;
-          color: #0066FF;
-          display: block;
-        }
-
-        .stat-desc {
-          font-size: 0.75rem;
-          color: #718096;
-        }
-
-        .insight-card {
-          background: white;
-          padding: 1.25rem;
-          border-radius: 16px;
-          border-left: 4px solid #0066FF;
-          text-align: left;
-        }
-
-        .insight-card p {
-          font-size: 0.9375rem;
-          color: #2D3748;
-          line-height: 1.5;
-        }
-
-        .insight-card.green {
-          border-left-color: #10B981;
-        }
-
-        .insight-card.cyan {
-          border-left-color: #06B6D4;
-        }
-
         /* ============================================
            RISK SLIDE
            ============================================ */
@@ -999,8 +1240,12 @@ export default function CybervergentWrapped() {
           color: #FF6B4A;
         }
 
-        .slide-risk .headline {
+        .slide-risk .slide-title {
           color: white;
+        }
+
+        .slide-risk .section-intro {
+          color: rgba(255,255,255,0.8);
         }
 
         .slide-risk .shape-shield {
@@ -1055,96 +1300,17 @@ export default function CybervergentWrapped() {
           animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards, float 3.5s ease-in-out 1.3s infinite;
         }
 
-        .hero-stat {
-          margin-bottom: 2rem;
-        }
-
-        .reduction-circle {
-          width: 160px;
-          height: 160px;
-          border-radius: 50%;
-          background: linear-gradient(135deg, #10B981 0%, #34D399 100%);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin: 0 auto 1rem;
-          box-shadow: 0 0 60px rgba(16,185,129,0.4);
-        }
-
-        .slide-risk.active .reduction-circle {
-          animation: popIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.3s forwards, pulse 3s ease-in-out 0.9s infinite;
-        }
-
-        .reduction-circle .animated-number {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 3rem;
-          font-weight: 700;
-          color: white;
-        }
-
-        .hero-label {
-          color: rgba(255,255,255,0.8);
-          font-size: 1rem;
-        }
-
-        .stat-row {
-          display: flex;
-          justify-content: center;
-          gap: 1rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .stat-block {
+        .slide-risk .outcome-card {
           background: rgba(255,255,255,0.1);
-          padding: 1rem;
-          border-radius: 12px;
-          min-width: 90px;
-          opacity: 0;
-          transform: translateY(20px);
+          border-left-color: #10B981;
         }
 
-        .slide-risk.active .stat-block {
-          animation: slideUp 0.5s ease-out forwards;
+        .slide-risk .outcome-card p {
+          color: rgba(255,255,255,0.9);
         }
 
-        .stat-block.highlight {
-          background: #0066FF;
-        }
-
-        .stat-block .stat-num {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 1.5rem;
-          font-weight: 700;
-          color: white;
-          display: block;
-        }
-
-        .stat-block .stat-text {
-          font-size: 0.7rem;
-          color: rgba(255,255,255,0.7);
-        }
-
-        .outcome-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          background: rgba(255,255,255,0.1);
-          padding: 0.75rem 1.25rem;
-          border-radius: 100px;
-          color: white;
-          font-size: 0.875rem;
-        }
-
-        .outcome-badge.purple {
-          background: rgba(139,92,246,0.3);
-        }
-
-        .outcome-badge.teal {
-          background: rgba(20,184,166,0.3);
-        }
-
-        .badge-icon {
-          font-size: 1.25rem;
+        .slide-risk .outcome-card .outcome-label {
+          color: #10B981;
         }
 
         /* ============================================
@@ -1196,78 +1362,6 @@ export default function CybervergentWrapped() {
           color: #10B981;
         }
 
-        .frameworks-display {
-          display: flex;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 0.5rem;
-          margin-bottom: 2rem;
-        }
-
-        .framework-badge {
-          background: white;
-          color: #10B981;
-          padding: 0.5rem 1rem;
-          border-radius: 100px;
-          font-size: 0.75rem;
-          font-weight: 600;
-          border: 2px solid #10B981;
-          opacity: 0;
-          transform: scale(0);
-        }
-
-        .slide-compliance.active .framework-badge {
-          animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-        }
-
-        .compliance-stats {
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .comp-stat {
-          background: white;
-          padding: 1.25rem;
-          border-radius: 16px;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          opacity: 0;
-          transform: translateX(-30px);
-        }
-
-        .slide-compliance.active .comp-stat {
-          animation: slideInLeft 0.5s ease-out forwards;
-        }
-
-        .comp-stat.featured {
-          background: #10B981;
-          color: white;
-        }
-
-        .comp-num {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 2rem;
-          font-weight: 700;
-          color: #10B981;
-        }
-
-        .comp-stat.featured .comp-num {
-          color: white;
-        }
-
-        .comp-label {
-          font-size: 0.875rem;
-          color: #4A5568;
-          text-align: right;
-        }
-
-        .comp-stat.featured .comp-label {
-          color: rgba(255,255,255,0.9);
-        }
-
         /* ============================================
            AUDIT SLIDE
            ============================================ */
@@ -1279,8 +1373,12 @@ export default function CybervergentWrapped() {
           color: #E9D5FF;
         }
 
-        .slide-audit .headline {
+        .slide-audit .slide-title {
           color: white;
+        }
+
+        .slide-audit .section-intro {
+          color: rgba(255,255,255,0.8);
         }
 
         .slide-audit .shape-clock {
@@ -1327,60 +1425,17 @@ export default function CybervergentWrapped() {
           animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.8s forwards, shimmer 2.5s ease-in-out 1.3s infinite;
         }
 
-        .time-saved {
-          margin-bottom: 2rem;
+        .slide-audit .outcome-card {
+          background: rgba(255,255,255,0.1);
+          border-left-color: #FBBF24;
         }
 
-        .time-circle {
-          width: 140px;
-          height: 140px;
-          border-radius: 50%;
-          background: white;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          margin: 0 auto 1rem;
-        }
-
-        .time-circle .animated-number {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 2.5rem;
-          font-weight: 700;
-          color: #7C3AED;
-        }
-
-        .time-label {
+        .slide-audit .outcome-card p {
           color: rgba(255,255,255,0.9);
-          font-size: 1rem;
         }
 
-        .audit-stats {
-          display: flex;
-          justify-content: center;
-          gap: 2rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .audit-stat {
-          opacity: 0;
-          transform: translateY(20px);
-        }
-
-        .slide-audit.active .audit-stat {
-          animation: slideUp 0.5s ease-out forwards;
-        }
-
-        .audit-stat .num {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 2.5rem;
-          font-weight: 700;
-          color: white;
-          display: block;
-        }
-
-        .audit-stat .label {
-          font-size: 0.875rem;
-          color: rgba(255,255,255,0.7);
+        .slide-audit .outcome-card .outcome-label {
+          color: #FBBF24;
         }
 
         /* ============================================
@@ -1441,47 +1496,6 @@ export default function CybervergentWrapped() {
           animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.6s forwards, float 4.5s ease-in-out 1.1s infinite;
         }
 
-        .artefact-display {
-          margin-bottom: 2rem;
-        }
-
-        .artefact-number {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 5rem;
-          font-weight: 700;
-          color: #F97316;
-          line-height: 1;
-        }
-
-        .artefact-label {
-          font-size: 1rem;
-          color: #78716C;
-        }
-
-        .feature-list {
-          text-align: left;
-          background: white;
-          padding: 1.5rem;
-          border-radius: 16px;
-        }
-
-        .feature {
-          padding: 0.75rem 0;
-          border-bottom: 1px solid #F3F4F6;
-          color: #44403C;
-          font-size: 0.9375rem;
-          opacity: 0;
-          transform: translateX(-20px);
-        }
-
-        .slide-artefacts.active .feature {
-          animation: slideInLeft 0.4s ease-out forwards;
-        }
-
-        .feature:last-child {
-          border-bottom: none;
-        }
-
         /* ============================================
            DSPM SLIDE
            ============================================ */
@@ -1493,8 +1507,12 @@ export default function CybervergentWrapped() {
           color: #A5F3FC;
         }
 
-        .slide-dspm .headline {
+        .slide-dspm .slide-title {
           color: white;
+        }
+
+        .slide-dspm .section-intro {
+          color: rgba(255,255,255,0.8);
         }
 
         .slide-dspm .shape-eye {
@@ -1554,40 +1572,17 @@ export default function CybervergentWrapped() {
           animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s forwards, float 5s ease-in-out 1.2s infinite;
         }
 
-        .dspm-stats {
-          display: flex;
-          flex-direction: column;
-          gap: 1rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .dspm-stat {
+        .slide-dspm .outcome-card {
           background: rgba(255,255,255,0.1);
-          padding: 1.5rem;
-          border-radius: 16px;
-          opacity: 0;
-          transform: translateY(20px);
+          border-left-color: #22D3EE;
         }
 
-        .slide-dspm.active .dspm-stat {
-          animation: slideUp 0.5s ease-out forwards;
+        .slide-dspm .outcome-card p {
+          color: rgba(255,255,255,0.9);
         }
 
-        .dspm-stat.highlight {
-          background: #06B6D4;
-        }
-
-        .dspm-num {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 2.5rem;
-          font-weight: 700;
-          color: white;
-          display: block;
-        }
-
-        .dspm-label {
-          font-size: 0.875rem;
-          color: rgba(255,255,255,0.8);
+        .slide-dspm .outcome-card .outcome-label {
+          color: #22D3EE;
         }
 
         /* ============================================
@@ -1653,51 +1648,6 @@ export default function CybervergentWrapped() {
           animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) 0.7s forwards, shimmer 3s ease-in-out 1.3s infinite;
         }
 
-        .workflow-stat {
-          margin-bottom: 2rem;
-        }
-
-        .workflow-stat .animated-number {
-          font-family: 'Space Grotesk', sans-serif;
-          font-size: 5rem;
-          font-weight: 700;
-          color: #14B8A6;
-          display: block;
-        }
-
-        .workflow-label {
-          font-size: 1rem;
-          color: #5B7770;
-        }
-
-        .governance-features {
-          display: flex;
-          flex-direction: column;
-          gap: 0.75rem;
-          margin-bottom: 1.5rem;
-        }
-
-        .gov-feature {
-          background: white;
-          padding: 1rem 1.25rem;
-          border-radius: 12px;
-          display: flex;
-          align-items: center;
-          gap: 0.75rem;
-          font-size: 0.9375rem;
-          color: #2D3748;
-          opacity: 0;
-          transform: translateX(-20px);
-        }
-
-        .slide-governance.active .gov-feature {
-          animation: slideInLeft 0.4s ease-out forwards;
-        }
-
-        .gov-icon {
-          font-size: 1.25rem;
-        }
-
         /* ============================================
            OUTLOOK SLIDE
            ============================================ */
@@ -1709,8 +1659,13 @@ export default function CybervergentWrapped() {
           color: #60A5FA;
         }
 
-        .slide-outlook .headline {
+        .slide-outlook .slide-title {
           color: white;
+        }
+
+        .slide-outlook .section-intro {
+          color: rgba(255,255,255,0.8);
+          margin-bottom: 1.5rem;
         }
 
         .slide-outlook .shape-horizon {
@@ -1726,7 +1681,7 @@ export default function CybervergentWrapped() {
           width: 150px;
           height: 150px;
           background: linear-gradient(135deg, #F59E0B 0%, #FBBF24 100%);
-          bottom: 100px;
+          bottom: 80px;
           left: 50%;
           transform: translateX(-50%);
           box-shadow: 0 0 100px rgba(251,191,36,0.5);
@@ -1741,9 +1696,9 @@ export default function CybervergentWrapped() {
           border-radius: 4px;
         }
 
-        .slide-outlook .shape-ray-1 { bottom: 250px; left: calc(50% - 60px); transform: rotate(-30deg); }
-        .slide-outlook .shape-ray-2 { bottom: 260px; left: 50%; transform: translateX(-50%); }
-        .slide-outlook .shape-ray-3 { bottom: 250px; right: calc(50% - 60px); transform: rotate(30deg); }
+        .slide-outlook .shape-ray-1 { bottom: 230px; left: calc(50% - 60px); transform: rotate(-30deg); }
+        .slide-outlook .shape-ray-2 { bottom: 240px; left: 50%; transform: translateX(-50%); }
+        .slide-outlook .shape-ray-3 { bottom: 230px; right: calc(50% - 60px); transform: rotate(30deg); }
 
         .slide-outlook.active .shape-horizon {
           animation: slideInBottom 1s ease-out 0.2s forwards;
@@ -1771,6 +1726,7 @@ export default function CybervergentWrapped() {
           gap: 0.75rem;
           position: relative;
           z-index: 10;
+          text-align: left;
         }
 
         .outlook-item {
@@ -1781,7 +1737,7 @@ export default function CybervergentWrapped() {
           align-items: center;
           gap: 0.75rem;
           color: white;
-          font-size: 0.9375rem;
+          font-size: 0.95rem;
           backdrop-filter: blur(10px);
           opacity: 0;
           transform: translateX(-30px);
@@ -1895,40 +1851,43 @@ export default function CybervergentWrapped() {
           height: 100%;
         }
 
-        .slide-thankyou .headline {
+        .thank-title {
+          font-family: 'Space Grotesk', sans-serif;
+          font-size: 1.75rem;
+          font-weight: 700;
           color: white;
-          font-size: 3rem;
-          margin-bottom: 0.5rem;
-        }
-
-        .thank-message {
-          font-size: 1.125rem;
-          color: rgba(255,255,255,0.9);
-          margin-bottom: 2rem;
+          line-height: 1.3;
+          margin-bottom: 1.5rem;
         }
 
         .year-transition {
           display: flex;
           flex-direction: column;
           gap: 0.5rem;
-          margin-bottom: 2rem;
+          margin-bottom: 1.5rem;
         }
 
         .past, .future {
           padding: 0.75rem 1.25rem;
           border-radius: 100px;
-          font-size: 0.875rem;
+          font-size: 0.9rem;
         }
 
         .past {
           background: rgba(255,255,255,0.1);
-          color: rgba(255,255,255,0.8);
+          color: rgba(255,255,255,0.85);
         }
 
         .future {
           background: rgba(255,255,255,0.2);
           color: white;
           font-weight: 600;
+        }
+
+        .closing-message {
+          font-size: 1rem;
+          color: rgba(255,255,255,0.9);
+          margin-bottom: 1.5rem;
         }
 
         .share-btn {
@@ -1978,14 +1937,681 @@ export default function CybervergentWrapped() {
         .progress-dot.completed {
           background: rgba(255,255,255,0.6);
         }
+
+        /* ============================================
+           RESPONSIVE STYLES - TABLET
+           ============================================ */
+        @media (max-width: 768px) {
+          .slide {
+            padding: 1.5rem;
+          }
+
+          .content {
+            max-width: 100%;
+          }
+
+          .year-20, .year-25 {
+            font-size: 5.5rem;
+          }
+
+          .wrapped-text {
+            font-size: 2rem;
+          }
+
+          .tagline {
+            font-size: 0.875rem;
+          }
+
+          .greeting {
+            font-size: 1.75rem;
+          }
+
+          .intro-text {
+            font-size: 1rem;
+          }
+
+          .slide-title {
+            font-size: 1.75rem;
+          }
+
+          .stat-value {
+            font-size: 1.35rem;
+          }
+
+          .stat-text {
+            font-size: 0.875rem;
+          }
+
+          .outcome-card p,
+          .insight-card p {
+            font-size: 0.875rem;
+          }
+
+          .outlook-item {
+            font-size: 0.875rem;
+            padding: 0.875rem 1rem;
+          }
+
+          .thank-title {
+            font-size: 1.5rem;
+          }
+
+          .past, .future {
+            font-size: 0.8rem;
+            padding: 0.6rem 1rem;
+          }
+
+          /* Shapes - reduce size on tablet */
+          .slide-intro .shape-1 {
+            width: 200px;
+            height: 200px;
+            top: -80px;
+            right: -80px;
+          }
+
+          .slide-intro .shape-2 {
+            width: 150px;
+            height: 75px;
+          }
+
+          .slide-intro .shape-3 {
+            width: 100px;
+            height: 50px;
+          }
+
+          .slide-platform .shape-ring {
+            width: 300px;
+            height: 300px;
+            border-width: 30px;
+          }
+
+          .slide-platform .shape-dot {
+            width: 80px;
+            height: 80px;
+          }
+
+          .slide-risk .shape-shield {
+            width: 150px;
+            height: 150px;
+          }
+
+          .slide-compliance .shape-check {
+            width: 100px;
+            height: 100px;
+          }
+
+          .slide-audit .shape-clock {
+            width: 120px;
+            height: 120px;
+            border-width: 15px;
+          }
+
+          .slide-outlook .shape-sun {
+            width: 120px;
+            height: 120px;
+            bottom: 60px;
+          }
+
+          .slide-thankyou .shape-confetti-1 { width: 45px; height: 45px; }
+          .slide-thankyou .shape-confetti-2 { width: 30px; height: 30px; }
+          .slide-thankyou .shape-confetti-3 { width: 38px; height: 38px; }
+          .slide-thankyou .shape-confetti-4 { width: 22px; height: 22px; }
+          .slide-thankyou .shape-confetti-5 { width: 18px; height: 18px; }
+          .slide-thankyou .shape-confetti-6 { width: 26px; height: 26px; }
+        }
+
+        /* ============================================
+           RESPONSIVE STYLES - MOBILE
+           ============================================ */
+        @media (max-width: 480px) {
+          .slide {
+            padding: 1.25rem;
+            padding-top: 2rem;
+            padding-bottom: 3rem;
+          }
+
+          .content {
+            max-width: 100%;
+          }
+
+          /* Intro Slide Mobile */
+          .org-icon {
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+          }
+
+          .org-badge {
+            margin-bottom: 1rem;
+          }
+
+          .intro-heading {
+            font-size: 1rem;
+          }
+
+          .year-display {
+            margin: 0.25rem 0;
+          }
+
+          .year-20, .year-25 {
+            font-size: 4rem;
+          }
+
+          .wrapped-text {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+          }
+
+          .tagline {
+            font-size: 0.8rem;
+            line-height: 1.4;
+          }
+
+          .scroll-indicator {
+            bottom: 1.5rem;
+            font-size: 0.75rem;
+          }
+
+          .scroll-arrow {
+            width: 18px;
+            height: 18px;
+          }
+
+          /* Intro Message Mobile */
+          .greeting {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+          }
+
+          .intro-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            margin-bottom: 1.5rem;
+          }
+
+          .highlight-box {
+            padding: 1rem;
+          }
+
+          .highlight-box p {
+            font-size: 0.875rem;
+          }
+
+          .highlight-box .emphasis {
+            font-size: 0.95rem;
+          }
+
+          /* Common Elements Mobile */
+          .slide-label {
+            font-size: 0.7rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 0.5rem;
+          }
+
+          .slide-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+          }
+
+          .section-intro {
+            font-size: 0.875rem;
+            margin-bottom: 1rem;
+          }
+
+          /* Stats List Mobile */
+          .stats-list {
+            margin-bottom: 1.25rem;
+          }
+
+          .stat-line {
+            padding: 0.6rem 0;
+            gap: 0.25rem;
+          }
+
+          .stat-value {
+            font-size: 1.2rem;
+          }
+
+          .stat-text {
+            font-size: 0.8rem;
+          }
+
+          .stat-line.highlight {
+            padding: 0.6rem;
+            margin: 0.4rem 0;
+          }
+
+          .stat-line.frameworks {
+            gap: 0.5rem;
+          }
+
+          .framework-badges {
+            gap: 0.4rem;
+          }
+
+          .framework-badge {
+            padding: 0.3rem 0.6rem;
+            font-size: 0.65rem;
+          }
+
+          /* Cards Mobile */
+          .outcome-card,
+          .insight-card {
+            padding: 1rem;
+            border-radius: 12px;
+          }
+
+          .outcome-card p,
+          .insight-card p {
+            font-size: 0.8rem;
+            line-height: 1.4;
+          }
+
+          .outcome-label,
+          .insight-label {
+            font-size: 0.75rem;
+            margin-bottom: 0.2rem;
+          }
+
+          /* Outlook Mobile */
+          .outlook-list {
+            gap: 0.5rem;
+          }
+
+          .outlook-item {
+            padding: 0.75rem 1rem;
+            border-radius: 10px;
+            font-size: 0.8rem;
+            gap: 0.5rem;
+          }
+
+          .outlook-icon {
+            font-size: 1rem;
+          }
+
+          /* Thank You Mobile */
+          .logo-mark {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 1rem;
+          }
+
+          .thank-title {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+          }
+
+          .year-transition {
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+          }
+
+          .past, .future {
+            padding: 0.5rem 0.875rem;
+            font-size: 0.75rem;
+            border-radius: 50px;
+          }
+
+          .closing-message {
+            font-size: 0.875rem;
+            margin-bottom: 1.25rem;
+          }
+
+          .share-btn {
+            padding: 0.875rem 1.5rem;
+            font-size: 0.9rem;
+          }
+
+          /* Progress Indicator Mobile */
+          .progress-indicator {
+            right: 0.5rem;
+            gap: 0.4rem;
+          }
+
+          .progress-dot {
+            width: 6px;
+            height: 6px;
+          }
+
+          .progress-dot.active {
+            transform: scale(1.4);
+          }
+
+          /* Shapes - Mobile Sizes */
+          .slide-intro .shape-1 {
+            width: 150px;
+            height: 150px;
+            top: -60px;
+            right: -60px;
+          }
+
+          .slide-intro .shape-2 {
+            width: 100px;
+            height: 50px;
+            bottom: 25%;
+            left: -30px;
+          }
+
+          .slide-intro .shape-3 {
+            width: 70px;
+            height: 35px;
+            bottom: 18%;
+            left: 5%;
+          }
+
+          .slide-intro-message .shape-circle-1 {
+            width: 120px;
+            height: 120px;
+            right: -50px;
+          }
+
+          .slide-intro-message .shape-circle-2 {
+            width: 100px;
+            height: 100px;
+            left: -40px;
+          }
+
+          .slide-platform .shape-ring {
+            width: 200px;
+            height: 200px;
+            border-width: 20px;
+            bottom: -100px;
+            right: -100px;
+          }
+
+          .slide-platform .shape-dot {
+            width: 60px;
+            height: 60px;
+            top: 5%;
+            left: -10px;
+          }
+
+          .slide-platform .shape-dot-2 {
+            width: 40px;
+            height: 40px;
+            top: 20%;
+            right: 5%;
+          }
+
+          .slide-risk .shape-shield {
+            width: 100px;
+            height: 100px;
+            top: 3%;
+            right: -30px;
+          }
+
+          .slide-risk .shape-wave {
+            height: 120px;
+          }
+
+          .slide-risk .shape-particle-1,
+          .slide-risk .shape-particle-2,
+          .slide-risk .shape-particle-3 {
+            width: 12px;
+            height: 12px;
+          }
+
+          .slide-compliance .shape-check {
+            width: 80px;
+            height: 80px;
+            top: 3%;
+            left: -25px;
+          }
+
+          .slide-compliance .shape-glow {
+            width: 200px;
+            height: 200px;
+          }
+
+          .slide-compliance .shape-ring-sm {
+            width: 50px;
+            height: 50px;
+            border-width: 6px;
+          }
+
+          .slide-audit .shape-clock {
+            width: 100px;
+            height: 100px;
+            border-width: 12px;
+            top: 3%;
+            right: -35px;
+          }
+
+          .slide-audit .shape-arc {
+            width: 200px;
+            height: 100px;
+            left: -80px;
+          }
+
+          .slide-audit .shape-sparkle-1,
+          .slide-audit .shape-sparkle-2 {
+            width: 10px;
+            height: 10px;
+          }
+
+          .slide-artefacts .shape-folder {
+            width: 120px;
+            height: 90px;
+            right: -50px;
+          }
+
+          .slide-artefacts .shape-stack {
+            width: 60px;
+            height: 60px;
+            left: -15px;
+          }
+
+          .slide-artefacts .shape-doc-1,
+          .slide-artefacts .shape-doc-2 {
+            width: 28px;
+            height: 35px;
+            border-width: 2px;
+          }
+
+          .slide-dspm .shape-eye {
+            width: 120px;
+            height: 60px;
+            left: -40px;
+          }
+
+          .slide-dspm .shape-pulse {
+            width: 150px;
+            height: 150px;
+            right: -70px;
+          }
+
+          .slide-dspm .shape-pulse-2 {
+            width: 100px;
+            height: 100px;
+            right: -45px;
+          }
+
+          .slide-dspm .shape-data-1,
+          .slide-dspm .shape-data-2 {
+            width: 20px;
+            height: 20px;
+          }
+
+          .slide-governance .shape-flow {
+            width: 200px;
+            height: 60px;
+            right: -120px;
+          }
+
+          .slide-governance .shape-connect {
+            width: 50px;
+            height: 50px;
+          }
+
+          .slide-governance .shape-node-1,
+          .slide-governance .shape-node-2,
+          .slide-governance .shape-node-3 {
+            width: 16px;
+            height: 16px;
+          }
+
+          .slide-outlook .shape-sun {
+            width: 100px;
+            height: 100px;
+            bottom: 50px;
+          }
+
+          .slide-outlook .shape-ray-1,
+          .slide-outlook .shape-ray-2,
+          .slide-outlook .shape-ray-3 {
+            height: 40px;
+            width: 3px;
+          }
+
+          .slide-outlook .shape-ray-1 { bottom: 150px; left: calc(50% - 45px); }
+          .slide-outlook .shape-ray-2 { bottom: 155px; }
+          .slide-outlook .shape-ray-3 { bottom: 150px; right: calc(50% - 45px); }
+
+          .slide-thankyou .shape-confetti-1 { width: 35px; height: 35px; top: 8%; left: 5%; }
+          .slide-thankyou .shape-confetti-2 { width: 25px; height: 25px; top: 15%; right: 10%; }
+          .slide-thankyou .shape-confetti-3 { width: 30px; height: 30px; bottom: 20%; left: 3%; }
+          .slide-thankyou .shape-confetti-4 { width: 18px; height: 18px; top: 28%; left: 3%; }
+          .slide-thankyou .shape-confetti-5 { width: 15px; height: 15px; bottom: 35%; right: 5%; }
+          .slide-thankyou .shape-confetti-6 { width: 22px; height: 22px; bottom: 12%; right: 10%; }
+        }
+
+        /* ============================================
+           RESPONSIVE STYLES - SMALL MOBILE
+           ============================================ */
+        @media (max-width: 360px) {
+          .slide {
+            padding: 1rem;
+            padding-top: 1.5rem;
+            padding-bottom: 2.5rem;
+          }
+
+          .year-20, .year-25 {
+            font-size: 3.5rem;
+          }
+
+          .wrapped-text {
+            font-size: 1.25rem;
+          }
+
+          .greeting {
+            font-size: 1.2rem;
+          }
+
+          .slide-title {
+            font-size: 1.25rem;
+          }
+
+          .stat-value {
+            font-size: 1.1rem;
+          }
+
+          .stat-text {
+            font-size: 0.75rem;
+          }
+
+          .thank-title {
+            font-size: 1.1rem;
+          }
+
+          .outlook-item {
+            font-size: 0.75rem;
+            padding: 0.6rem 0.8rem;
+          }
+
+          .share-btn {
+            padding: 0.75rem 1.25rem;
+            font-size: 0.85rem;
+          }
+        }
+
+        /* ============================================
+           LANDSCAPE MOBILE ADJUSTMENTS
+           ============================================ */
+        @media (max-height: 500px) and (orientation: landscape) {
+          .slide {
+            padding: 1rem 2rem;
+            min-height: 100vh;
+          }
+
+          .content {
+            max-width: 600px;
+          }
+
+          .year-20, .year-25 {
+            font-size: 3rem;
+          }
+
+          .wrapped-text {
+            font-size: 1.25rem;
+          }
+
+          .org-icon {
+            width: 50px;
+            height: 50px;
+          }
+
+          .org-badge {
+            margin-bottom: 0.5rem;
+          }
+
+          .slide-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+          }
+
+          .section-intro {
+            margin-bottom: 0.5rem;
+          }
+
+          .stats-list {
+            margin-bottom: 0.75rem;
+          }
+
+          .stat-line {
+            padding: 0.4rem 0;
+          }
+
+          .outcome-card,
+          .insight-card {
+            padding: 0.75rem;
+          }
+
+          .scroll-indicator {
+            display: none;
+          }
+
+          .outlook-list {
+            gap: 0.4rem;
+          }
+
+          .outlook-item {
+            padding: 0.5rem 0.75rem;
+          }
+
+          .logo-mark {
+            width: 50px;
+            height: 50px;
+            margin-bottom: 0.75rem;
+          }
+
+          .thank-title {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+          }
+
+          .year-transition {
+            margin-bottom: 0.75rem;
+          }
+        }
       `}</style>
 
       <div className="wrapped-container" ref={containerRef}>
-        {slides.map((slide, index) => (
+        {allSlides.map((slide, index) => (
           <div key={slide.id}>{renderSlide(slide, index)}</div>
         ))}
       </div>
-      <ProgressIndicator current={currentSlide} total={slides.length} />
+      <ProgressIndicator current={currentSlide} total={allSlides.length} />
     </>
   );
 }
